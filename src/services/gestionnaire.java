@@ -124,8 +124,8 @@ public class gestionnaire  {
             System.out.println("Les ateliers doivent avoir une capacité minimale de 20, impossible de l'ajouter.");
             return false;
         }
-        if(e.getTypeEvenement().equals("séminaire") && e.getCapaciteMax() < 30) {
-            System.out.println("Les séminaires doivent avoir une capacité minimale de 30, impossible de l'ajouter.");
+        if(e.getTypeEvenement().equals("Evenement sociax") && e.getCapaciteMax() < 30) {
+            System.out.println("Les Evénements sociaux doivent avoir une capacité minimale de 30, impossible de l'ajouter.");
             return false;
         }
         
