@@ -1,6 +1,6 @@
 package services;
 import java.util.ArrayList;
-
+import java.io.*;
 import models.Evenement;
 
 public class gestionnaire  { 
@@ -16,14 +16,14 @@ public class gestionnaire  {
             System.out.println("Evenement invalide, impossible de l'ajouter.");
             return false;
         }
-        if (!e.validerevenement()) {
+        if (!e.validerEvenement()) {
             System.out.println("Evenement invalide, impossible de l'ajouter.");
             return false;
         }
 
         for(Evenement evt : listevenements) {
-            if(evt.getIdEvenement() == e.getIdEvenement()) {
-                System.out.println("Evenement avec le meme ID existe deja, impossible de l'ajouter.");
+            if(evt.getNomEvenement().equals(e.getNomEvenement())) {
+                System.out.println("Evenement avec le meme nom existe deja, impossible de l'ajouter.");
                 return false;
             }
         }
@@ -88,8 +88,8 @@ public class gestionnaire  {
             System.out.println("Date d'événement invalide, impossible de l'ajouter.");
             return false;
         }
-        if( e.getIdEvenement() <= 0) {
-            System.out.println("ID d'événement invalide, impossible de l'ajouter.");
+        if( e.getNomEvenement() == null || e.getNomEvenement().isEmpty()) {
+            System.out.println("Nom d'événement invalide, impossible de l'ajouter.");
             return false;
         }
         if( e.getPrix() < 0) {
@@ -133,18 +133,18 @@ public class gestionnaire  {
         System.out.println("Événement "+ e.getNomEvenement()+" ajouté avec succès.");
         return true;
     }
-    public void supprimerEvenement(int idEvenement) {
+    public void supprimerEvenement(String nomEvenement) {
         for(int i=0; i < listevenements.size(); i++) {
-            if(listevenements.get(i).getIdEvenement() == idEvenement) {
+            if(listevenements.get(i).getNomEvenement().equals(nomEvenement)) {
                 listevenements.remove(i);
-                System.out.println("Evenement avec l'id = " + idEvenement + " supprimé avec succès.");
+                System.out.println("Evenement avec le nom = " + nomEvenement + " supprimé avec succès.");
                 return;
             }
         }
-        System.out.println("Aucun evenement trouvé avec l'id = " + idEvenement);
+        System.out.println("Aucun evenement trouvé avec le nom = " + nomEvenement);
     }
-public boolean modifierEvenement(int idEvenement, Evenement nouvelEvenement) {
-    if(nouvelEvenement == null || !nouvelEvenement.validerevenement()) {
+public boolean modifierEvenement(String nomEvenement, Evenement nouvelEvenement) {
+    if(nouvelEvenement == null || !nouvelEvenement.validerEvenement()) {
         System.out.println("Nouvel evenement invalide, impossible de modifier.");
         return false;
     }
@@ -152,7 +152,7 @@ public boolean modifierEvenement(int idEvenement, Evenement nouvelEvenement) {
     
     
     for(int i=0; i < listevenements.size(); i++) {
-        if(listevenements.get(i).getIdEvenement() == idEvenement) {
+        if(listevenements.get(i).getNomEvenement().equals(nomEvenement)) {
             Evenement ancienEvenement = listevenements.get(i);
             ancienEvenement.setNomEvenement(nouvelEvenement.getNomEvenement());
             ancienEvenement.setLieu(nouvelEvenement.getLieu());
@@ -166,25 +166,25 @@ public boolean modifierEvenement(int idEvenement, Evenement nouvelEvenement) {
             ancienEvenement.setCapaciteMax(nouvelEvenement.getCapaciteMax());
             ancienEvenement.setNbreInscrits(nouvelEvenement.getNbreInscrits());
             ancienEvenement.setStatut(nouvelEvenement.getStatut());
-            System.out.println("Evenement avec l'id = " + idEvenement + " modifié avec succès.");
+            System.out.println("Evenement avec le nom = " + nomEvenement + " modifié avec succès.");
             return true;
         }
     }
-    System.out.println("Aucun evenement trouvé avec l'id = " + idEvenement);
+    System.out.println("Aucun evenement trouvé avec le nom = " + nomEvenement);
     return false;
 
 
 }
 
-public Evenement consulterEvenement(int idEvenement) {
+public Evenement consulterEvenement(String nomEvenement) {
     for(Evenement e : listevenements) {
-        if(e.getIdEvenement() == idEvenement) {
+        if(e.getNomEvenement().equals(nomEvenement)) {
             System.out.println("Evenement trouvé : ");
             e.afficherDetails();
             return e;
         }
     }
-    System.out.println("Aucun evenement trouvé avec l'id = " + idEvenement);
+    System.out.println("Aucun evenement trouvé avec le nom = " + nomEvenement);
     return null;
 }
 public void afficherTousEvenements() {
@@ -201,6 +201,56 @@ public void afficherTousEvenements() {
         System.out.println("----------------------------------------\n");
     }
 }
+// Getter pour la liste (pour pouvoir sauvegarder)
+public ArrayList<Evenement> getListeEvenements() {
+    return listevenements;
+}
 
+// Setter pour charger les événements depuis JSON
+public void setListeEvenements(ArrayList<Evenement> liste) {
+    this.listevenements = liste;
+}
+public void sauvegarderEvenements(String fichier) {
+    try (PrintWriter writer = new PrintWriter(new FileWriter(fichier))) {
+        for (Evenement e : listevenements) {
+            // Format: nom|date|heureDebut|heureFin|lieu|description|capacite|inscrits|type|org|statut|prix
+            writer.println(
+                e.getNomEvenement() + "|" +
+                e.getDateEvenement() + "|" +
+                e.getHeureDebut() + "|" +
+                e.getHeureFin() + "|" +
+                e.getLieu() + "|" +
+                e.getDescription() + "|" +
+                e.getCapaciteMax() + "|" +
+                e.getNbreInscrits() + "|" +
+                e.getTypeEvenement() + "|" +
+                e.getOrganisateur() + "|" +
+                e.getStatut() + "|" +
+                e.getPrix()
+            );
+        }
+        System.out.println("Événements sauvegardés avec succès dans " + fichier);
+    } catch (IOException e) {
+        System.out.println("Erreur lors de la sauvegarde : " + e.getMessage());
+    }
+}
+
+// Méthode pour charger (tu devras créer les objets Conference/Atelier/Social selon le type)
+public void chargerEvenements(String fichier) {
+    try (BufferedReader reader = new BufferedReader(new FileReader(fichier))) {
+        String ligne;
+        while ((ligne = reader.readLine()) != null) {
+            String[] parts = ligne.split("\\|");
+            if (parts.length == 12) {
+                // Tu devras créer l'objet approprié selon parts[8] (type)
+                // Et l'ajouter à la liste
+                System.out.println("Événement chargé : " + parts[0]);
+            }
+        }
+        System.out.println("Événements chargés depuis " + fichier);
+    } catch (IOException e) {
+        System.out.println("Erreur lors du chargement : " + e.getMessage());
+    }
+}
 
 }
