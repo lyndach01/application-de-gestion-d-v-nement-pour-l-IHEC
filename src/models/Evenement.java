@@ -1,7 +1,6 @@
 package models;
 
-public abstract class Evenement {
-    protected int idEvenement;
+    public abstract class Evenement {
     protected String nomEvenement;
     protected String heureDebut;
     protected String heureFin;
@@ -12,13 +11,15 @@ public abstract class Evenement {
     protected String typeEvenement; //mettez ici conference wala atelier wala evenement social
     protected String organisateur;
     protected String statut; //les filles ici ouvert , complet , annulé ou terminé
+    protected float prix;
+    protected String date;
     
     
-    public Evenement(int idEvenement, String nomEvenement, String heureDebut, String heureFin, String lieu,
+    public Evenement(String nomEvenement, String heureDebut, String heureFin, String lieu,
             String description, int capaciteMax, int nbreInscrits, String typeEvenement, String organisateur,
-            String statut) {
-        super();
-        this.idEvenement = idEvenement;
+            String statut ,float prix, String date) {
+
+    super();
         this.nomEvenement = nomEvenement;
         this.heureDebut = heureDebut;
         this.heureFin = heureFin;
@@ -29,6 +30,8 @@ public abstract class Evenement {
         this.typeEvenement = typeEvenement;
         this.organisateur = organisateur;
         this.statut = statut;
+        this.prix = prix;
+        this.date = date;
     }
 
 
@@ -37,15 +40,7 @@ public abstract class Evenement {
     }
 
 
-    public int getIdEvenement() {
-        return idEvenement;
-    }
-
-
-    public void setIdEvenement(int idEvenement) {
-        this.idEvenement = idEvenement;
-    }
-
+    
 
     public String getNomEvenement() {
         return nomEvenement;
@@ -145,23 +140,32 @@ public abstract class Evenement {
     public void setStatut(String statut) {
         this.statut = statut;
     }
+    public float getPrix() {
+        return prix;
+    }
+    public void setPrix(float prix) {
+        this.prix = prix;
+    }
+    public String getDateEvenement() {
+        return date;
+    }
+    public void setDateEvenement(String dateEvenement) {
+        date = dateEvenement;
+    }
     
     public abstract void afficherDetails();
-    public abstract double CalculerCout();
-    public abstract boolean necessiteInscription();
+        public abstract boolean necessiteInscription();
     
     public boolean validerEvenement() {
-        // Check if event name is valid
+
         if (nomEvenement == null || nomEvenement.isEmpty()) {
             return false;
         }
-        
-        // Check if capacity is positive
+
         if (capaciteMax <= 0) {
             return false;
         }
-        
-        // Check if other critical fields are not null
+
         if (lieu == null || lieu.isEmpty() || 
             heureDebut == null || heureDebut.isEmpty() ||
             heureFin == null || heureFin.isEmpty() ||
@@ -189,7 +193,7 @@ public abstract class Evenement {
 
     @Override
     public String toString() {
-        return "Evenement [idEvenement=" + idEvenement + ", nomEvenement=" + nomEvenement + ", heureDebut=" + heureDebut
+        return "Evenement [nomEvenement=" + nomEvenement + ", heureDebut=" + heureDebut
                 + ", heureFin=" + heureFin + ", lieu=" + lieu + ", description=" + description + ", capaciteMax="
                 + capaciteMax + ", nbreInscrits=" + nbreInscrits + ", typeEvenement=" + typeEvenement
                 + ", organisateur=" + organisateur + ", statut=" + statut + "]";

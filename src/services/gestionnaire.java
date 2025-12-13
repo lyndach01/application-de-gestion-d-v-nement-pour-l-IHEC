@@ -3,12 +3,13 @@ import java.util.ArrayList;
 import java.io.*;
 import models.Evenement;
 
+
 public class gestionnaire  { 
     private ArrayList<Evenement> listevenements;//on creer une liste pour stocker les evenemnts
 
     //constructeur non parametre on initialise la liste vide
     public gestionnaire(){
-        this.listevenements=new ArrayList<Evenement>();
+        listevenements = new ArrayList<Evenement>();
     }
 
     public boolean ajouterEvenement(Evenement e) {
@@ -133,16 +134,17 @@ public class gestionnaire  {
         System.out.println("Événement "+ e.getNomEvenement()+" ajouté avec succès.");
         return true;
     }
-    public void supprimerEvenement(String nomEvenement) {
-        for(int i=0; i < listevenements.size(); i++) {
-            if(listevenements.get(i).getNomEvenement().equals(nomEvenement)) {
-                listevenements.remove(i);
-                System.out.println("Evenement avec le nom = " + nomEvenement + " supprimé avec succès.");
-                return;
-            }
+   public boolean supprimerEvenement(String nomEvenement) {
+    for(int i=0; i < listevenements.size(); i++) {
+        if(listevenements.get(i).getNomEvenement().equals(nomEvenement)) {
+            listevenements.remove(i);
+            System.out.println("Evenement avec le nom = " + nomEvenement + " supprimé avec succès.");
+            return true;  // ← CHANGÉ ICI
         }
-        System.out.println("Aucun evenement trouvé avec le nom = " + nomEvenement);
     }
+    System.out.println("Aucun evenement trouvé avec le nom = " + nomEvenement);
+    return false;  // ← CHANGÉ ICI
+}
 public boolean modifierEvenement(String nomEvenement, Evenement nouvelEvenement) {
     if(nouvelEvenement == null || !nouvelEvenement.validerEvenement()) {
         System.out.println("Nouvel evenement invalide, impossible de modifier.");
