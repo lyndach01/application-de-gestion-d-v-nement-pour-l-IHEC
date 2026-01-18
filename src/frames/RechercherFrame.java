@@ -1,10 +1,10 @@
 package frames;
 
+import authentification.ui.frames.VisitorFrame;
 import java.awt.*;
 import javax.swing.*;
 import models.*;
 import services.gestionnaire;
-import authentification.ui.frames.VisitorFrame;
 
 /**
  * Frame de recherche d'événements

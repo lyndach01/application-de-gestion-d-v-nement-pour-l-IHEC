@@ -485,7 +485,7 @@ public class ModifierFrame extends JFrame {
                     "✅ Événement modifié avec succès !", 
                     "Succès", 
                     JOptionPane.INFORMATION_MESSAGE);
-                dispose();
+                //dispose();
             } else {
                 JOptionPane.showMessageDialog(this, 
                     "❌ Impossible de modifier l'événement.", 

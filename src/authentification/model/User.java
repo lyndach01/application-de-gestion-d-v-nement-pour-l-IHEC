@@ -1,60 +1,64 @@
 package authentification.model;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
-import java.util.Base64;
 
 /**
- * Classe User - Représente un utilisateur du système
- * Classe mère pour tous les types d'utilisateurs
+ * Classe User
+ * Représente un utilisateur du système
+ * Le mot de passe est stocké en clair (version simplifiée)
  */
 public class User {
-    private final String username;
-    private final String passwordHash;
-    private final String salt;
-    private final String role; // "ADMIN_UNI" ou "CLUB"
-    private final String clubName; // Nom du club (null pour admin université)
 
-    public User(String username, String password, String role, String clubName) throws NoSuchAlgorithmException {
+    // Nom d'utilisateur
+    private final String username;
+
+    // Mot de passe stocké en clair (NON sécurisé)
+    private final String password;
+
+    // Rôle de l'utilisateur : ADMIN_UNI ou CLUB
+    private final String role;
+
+    // Nom du club (null si admin université)
+    private final String clubName;
+
+    /**
+     * Constructeur
+     * Stocke directement le mot de passe sans transformation
+     */
+    public User(String username, String password, String role, String clubName) {
+
+        // Initialisation du nom d'utilisateur
         this.username = username;
-        this.salt = generateSalt();
-        this.passwordHash = hashPassword(password, this.salt);
+
+        // Stockage direct du mot de passe
+        this.password = password;
+
+        // Initialisation du rôle
         this.role = role;
+
+        // Initialisation du nom du club
         this.clubName = clubName;
     }
 
+    // Retourne le nom d'utilisateur
     public String getUsername() {
         return username;
     }
 
+    // Retourne le rôle de l'utilisateur
     public String getRole() {
         return role;
     }
 
+    // Retourne le nom du club
     public String getClubName() {
         return clubName;
     }
 
-    public boolean verifyPassword(String password) {
-        try {
-            String hashedInput = hashPassword(password, this.salt);
-            return this.passwordHash.equals(hashedInput);
-        } catch (NoSuchAlgorithmException e) {
-            return false;
-        }
-    }
+    /**
+     * Vérifie si le mot de passe saisi correspond au mot de passe enregistré
+     */
+    public boolean verifyPassword(String inputPassword) {
 
-    private static String generateSalt() {
-        SecureRandom random = new SecureRandom();
-        byte[] salt = new byte[16];
-        random.nextBytes(salt);
-        return Base64.getEncoder().encodeToString(salt);
-    }
-
-    private static String hashPassword(String password, String salt) throws NoSuchAlgorithmException {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        md.update(Base64.getDecoder().decode(salt));
-        byte[] hashedPassword = md.digest(password.getBytes());
-        return Base64.getEncoder().encodeToString(hashedPassword);
+        // Comparaison directe des deux mots de passe
+        return this.password.equals(inputPassword);
     }
 }

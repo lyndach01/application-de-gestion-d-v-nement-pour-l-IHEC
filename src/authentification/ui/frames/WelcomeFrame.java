@@ -5,13 +5,17 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.*;
+import services.gestionnaire;
 
 /**
  * WelcomeFrame - Interface d'accueil principale
  * Classe fille de JFrame
  */
 public class WelcomeFrame extends JFrame {
+    private gestionnaire gestionnaireUnique; // 👈 AJOUTE CETTE LIGNE
+    
     public WelcomeFrame() {
+        this.gestionnaireUnique = new gestionnaire(); // 👈 AJOUTE CETTE LIGNE
         initializeUI();
     }
 
@@ -159,12 +163,12 @@ public class WelcomeFrame extends JFrame {
 
         // Chemins possibles pour le logo
         String[] possiblePaths = {
-                "resources/images/ihec_logo.webp",
                 "resources/images/ihec_logo.png",
+                "resources/images/ihec_logo.webp",
                 "resources/images/ihec_logo.jpg",
                 "resources/images/logo.webp",
                 "resources/images/logo.png",
-                "authentification/resources/images/ihec_logo.webp",
+                "evenement_IHEC/resources/images/ihec_logo.png",
                 "images/ihec_logo.webp",
                 "ihec_logo.webp",
                 "logo.webp"
@@ -204,14 +208,13 @@ public class WelcomeFrame extends JFrame {
     }
 
     private void openVisitorInterface() {
-        dispose();
-        VisitorFrame visitorFrame = new VisitorFrame();
-        visitorFrame.setVisible(true);
-    }
+    dispose();
+    VisitorFrame visitorFrame = new VisitorFrame(gestionnaireUnique); // 👈 PASSE LE GESTIONNAIRE
+    visitorFrame.setVisible(true);
+}
 
     private void openLoginInterface() {
-        dispose();
-        LoginFrame loginFrame = new LoginFrame();
-        loginFrame.setVisible(true);
-    }
-}
+    dispose();
+    LoginFrame loginFrame = new LoginFrame(gestionnaireUnique); // 👈 PASSE LE GESTIONNAIRE
+    loginFrame.setVisible(true);
+}}

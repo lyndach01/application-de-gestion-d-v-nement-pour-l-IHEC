@@ -1,0 +1,19 @@
+[
+  {
+    "nom": "carthageetkawer",
+    "heureDebut": "10:00",
+    "heureFin": "15:00",
+    "lieu": "ihec",
+    "description": "le premier match",
+    "capaciteMax": 200,
+    "nbreInscrits": 100,
+    "typeEvenement": "Evenement social",
+    "organisateur": "lions",
+    "statut": "ouvert",
+    "prix": 0.0,
+    "dateEvenement": "04/02/2026",
+    "type": "EvenementSocial",
+    "theme": "match de foot",
+    "refreshments": "dzdz"
+  }
+]

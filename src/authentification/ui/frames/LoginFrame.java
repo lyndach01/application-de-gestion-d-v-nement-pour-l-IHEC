@@ -14,15 +14,17 @@ import services.gestionnaire;
  */
 public class LoginFrame extends JFrame {
     private final Authentication auth;
+    private gestionnaire gestionnairePartage;
     private ModernTextField usernameField;
     private ModernPasswordField passwordField;
     private JLabel statusLabel;
     private RoundedPanel loginCard;
 
-    public LoginFrame() {
-        auth = new Authentication();
-        initializeUI();
-    }
+    public LoginFrame(gestionnaire gest) { // 👈 AJOUTE LE PARAMÈTRE
+    this.gestionnairePartage = gest; // 👈 AJOUTE CETTE LIGNE
+    auth = new Authentication();
+    initializeUI();
+}
 
     private void initializeUI() {
         setTitle("IHEC Carthage - Connexion Professionnelle");
@@ -62,9 +64,8 @@ public class LoginFrame extends JFrame {
         backButton.setFocusPainted(false);
         backButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         backButton.addActionListener(e -> {
-            dispose();
-             WelcomeFrame welcomeFrame = new WelcomeFrame();
-            welcomeFrame.setVisible(true);
+        dispose();
+        new WelcomeFrame(); // 👈 PAS BESOIN DE PASSER LE GESTIONNAIRE ICI
         });
         mainPanel.add(backButton);
 
@@ -189,9 +190,9 @@ public class LoginFrame extends JFrame {
             loginCard.setEnabled(false);
             
             Timer timer = new Timer(800, e -> {
-                dispose();
-                DashboardFrame dashboard = new DashboardFrame(new gestionnaire());
-                dashboard.setVisible(true);
+            dispose();
+            DashboardFrame dashboard = new DashboardFrame(gestionnairePartage); // 👈 UTILISE LE GESTIONNAIRE PARTAGÉ
+            dashboard.setVisible(true);
             });
             timer.setRepeats(false);
             timer.start();

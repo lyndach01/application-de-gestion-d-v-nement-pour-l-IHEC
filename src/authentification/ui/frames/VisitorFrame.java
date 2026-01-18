@@ -1,20 +1,19 @@
 package authentification.ui.frames;
 
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
-import frames.RechercherFrame;
 import frames.GradientBackgroundPanel;
-import services.gestionnaire;
-import models.Evenement;
-
-import javax.swing.table.DefaultTableCellRenderer;
+import frames.RechercherFrame;
 import java.awt.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.text.SimpleDateFormat;
-import java.text.ParseException;
 import java.util.Date;
+import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import models.Evenement;
+import services.gestionnaire;
 
 /**
  * VisitorFrame - Interface pour les visiteurs
@@ -44,19 +43,22 @@ public class VisitorFrame extends JFrame {
      * Constructeur avec gestionnaire
      */
     public VisitorFrame(gestionnaire gestionnaire) {
-        this.gestionnaireEvenements = gestionnaire;
-        initComponents();
-        loadEvents();
-    }
+    this.gestionnaireEvenements = gestionnaire;
+    
+    // Force reload from JSON file to get latest events
+    System.out.println("🔄 Loading events from historique.json...");
+    this.gestionnaireEvenements.chargerEvenements("historique.json");
+    
+    // Debug: show how many events loaded
+    ArrayList<Evenement> events = this.gestionnaireEvenements.getListeEvenements();
+    System.out.println("📊 Total events loaded: " + (events == null ? 0 : events.size()));
+    
+    initComponents();
+    loadEvents();
+}
     
     /**
-     * Constructeur sans paramètre (crée un nouveau gestionnaire)
      */
-    public VisitorFrame() {
-        this.gestionnaireEvenements = new gestionnaire();
-        initComponents();
-        loadEvents();
-    }
     
     private void initComponents() {
         setTitle("Visitor Page - Liste des Événements");
@@ -130,7 +132,7 @@ public class VisitorFrame extends JFrame {
         eventTable.setRowHeight(35);
         eventTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
         eventTable.getTableHeader().setBackground(PRIMARY_COLOR);
-        eventTable.getTableHeader().setForeground(Color.WHITE);
+        eventTable.getTableHeader().setForeground(Color.BLACK);
         eventTable.setSelectionBackground(new Color(37, 99, 235, 100));
         eventTable.setSelectionForeground(TEXT_COLOR);
         eventTable.setGridColor(BORDER_COLOR);
@@ -227,10 +229,13 @@ public class VisitorFrame extends JFrame {
     private void loadEvents() {
         // Effacer les données existantes
         tableModel.setRowCount(0);
+         // ⭐ ADD THESE DEBUG LINES:
+        System.out.println("=== LOADING EVENTS IN VISITOR FRAME ===");
+        System.out.println("Gestionnaire is null? " + (gestionnaireEvenements == null));
         
         // Récupérer les événements depuis le gestionnaire
         ArrayList<Evenement> events = gestionnaireEvenements.getListeEvenements();
-        
+        System.out.println("Number of events: " + (events == null ? "NULL" : events.size()));
         if (events == null || events.isEmpty()) {
             // Aucun événement disponible
             System.out.println("ℹ️ Aucun événement disponible pour le moment.");
@@ -302,4 +307,4 @@ public class VisitorFrame extends JFrame {
             frame.setVisible(true);
         });
     }
-}
+}                      
